@@ -14,11 +14,11 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Configurar Java 11
+      - name: Configurar Java 17 para Android SDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
+          java-version: '17'
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
@@ -26,6 +26,12 @@ jobs:
       - name: Instalar SDK
         run: |
           sdkmanager "platforms;android-30" "build-tools;30.0.1"
+
+      - name: Configurar Java 11 para Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
 
       - name: Preparar Gradle
         run: chmod +x gradlew
