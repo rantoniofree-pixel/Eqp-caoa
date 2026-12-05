@@ -2,6 +2,9 @@
 buildscript {
     repositories {
         google()
+        mavenCentral()
+        maven { url "https://repo.spring.io/libs-milestone" }
+        maven { url "https://verve.jfrog.io/artifactory/verve-gradle-release/" }
         jcenter()
     }
     dependencies {
@@ -16,6 +19,9 @@ buildscript {
 allprojects {
     repositories {
         google()
+        mavenCentral()
+        maven { url "https://repo.spring.io/libs-milestone" }
+        maven { url "https://verve.jfrog.io/artifactory/verve-gradle-release/" }
         jcenter()
         maven {
             url "https://jitpack.io"
